@@ -1,0 +1,234 @@
+/*
+ * put this in to test the jump to top/preferred scroll reduce motion
+ * in firefox.
+html {
+	scroll-behavior: smooth;
+}
+*/
+
+body {
+    background-color: #dedede;
+}
+
+h1 {
+    text-align: center;
+    font-family:Arial, sans-serif;
+    font-size: 32px;
+}
+
+a {
+    color: #000;
+    text-decoration: none;
+    font-family:Arial, sans-serif;
+}
+
+p {
+   font-size: 25px;
+   font-family:Arial, sans-serif;
+}
+
+img{
+  width:100%;
+}
+
+
+p{
+  text-align:center;
+}
+
+/* Your mobile view must use a mobile-first approach 
+   (so no media queries for the mobile view) and
+   Use a one column grid with a 10px gap between rows and columns.
+    */
+    
+.grid {
+	display: grid;
+	grid-template-columns: 1fr; /* make grid one column */
+	gap: 10px; /* make 10px gap */
+}
+
+.grid > figure {
+  padding: 2px;
+}
+
+.grid > figure img{
+    width:100%;
+    display:block;
+    margin:auto;
+    border: 4px solid grey;
+    box-sizing: border-box;
+}
+
+/*  My tablet  view must trigger at 772px, 
+    not repeat unnecessary rules, and: 
+    1. Use  a  two column grid,
+    2. Set the border radius on the figures to create a circular shape
+    3. Set the last figure  to take up both columns
+*/
+
+@media (min-width: 772px) {
+	.grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr; /* make grid two columns */
+		gap: 10px; /* make 10px gap */
+	}
+	.grid > figure img{
+		width: 100%;
+		/* height: 200px; */
+		aspect-ratio: 1/1;
+		object-fit: cover;
+		border-radius: 50%;
+	}
+	.grid > figure:last-child {
+		grid-column: 1 / span 2;
+	}
+}
+
+/* Your large screen  view must trigger at 992px, 
+ * not repeat unnecessary rules, and:
+   1. Set  every third figure  to take up both columns.
+   2. Remove the border radius from all of the figures.
+   3. Make sure not to use max-width!!
+*/
+
+@media (min-width: 992px) {
+
+	.grid > figure img {
+		border-radius: 0;
+	}
+	.grid > figure:nth-child(3n) {
+	   grid-column: span 2;
+     }
+}
+
+/* prefers-reduced-motion media query to remove the scroll behavior */
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}
+
+/* Assuming that the default color scheme is light, 
+ * create a media query for dark colors that: 
+   1. Change the background-color of the figures to a dark color.
+   2. Change the font color of the figures  to a lighter 
+      (possibly yellow-ish) color
+   3. Change the border color of the figures  to black.
+   */
+@media (prefers-color-scheme: dark) {
+	body {
+		background-color: #aaa;
+	}
+
+    .grid > figure {
+        background-color: #333;
+        color: #ffff99;
+    }
+    .grid > figure img {
+		border: 4px solid black;
+	}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* 
+main {
+    border: 5px #000 solid;
+    margin: 10px;
+}
+ */
+/* 
+
+.container {
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: center;
+}
+ */
+/* img{
+    width: 200px;
+    height: 200px;
+    padding: 5px;
+} */
+
+/* .child {
+    position: relative;
+    display: inline-block;
+    border: 5px black solid;
+    margin: 5px;
+    border-radius: 5px;
+} */
+
+/* 
+
+.label {
+    display: none;
+    position: absolute;
+    top: 40%;
+    left: 40%;
+} */
+/* 
+.button {
+    display: inline-block;
+    border: 2px solid #000;
+    padding: 5px;
+    border-radius: 25px;
+}
+ */
+/* 
+.button:hover {
+    background-color:#fff;
+} */
+
+/* 
+footer {
+    display: flex;
+    justify-content: center;
+} */
+
+/* 
+header {
+    border-radius: 5px;
+    border: 5px #000 solid;
+    margin: 10px;
+} */
+
+/* 
+.label {
+    display: none;
+    position: absolute;
+    top: 40%;
+    left: 40%;
+} */
+/* 
+.child:hover .label {
+    display: block;
+} */
